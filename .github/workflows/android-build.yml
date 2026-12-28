@@ -1,0 +1,43 @@
+name: Android Gemini build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-37" "build-tools;37.0.0"
+      - name: Run runtime tests
+        run: node --test tests/*.test.mjs
+      - name: Build and test Android app
+        run: ./gradlew testDebugUnitTest lintRelease assembleDebug
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: joyride-gemini-android
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - name: Publish APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="gemini-preview-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" app/build/outputs/apk/debug/app-debug.apk \
+            --title "Joyride Gemini preview ${GITHUB_RUN_NUMBER}" \
+            --notes "Debug-signed Joyride Dev APK with Gemini API-key mode. Install alongside the production Joyride app."
