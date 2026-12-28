@@ -1,8 +1,10 @@
 plugins { id("com.android.application") }
 
+val joyrideSdk = providers.gradleProperty("joyrideSdk").orNull?.toInt() ?: 37
+
 android {
     namespace = "inc.fun.joyride"
-    compileSdk = 37
+    compileSdk = joyrideSdk
     // F-Droid requires the APK signature block to omit Play dependency metadata.
     dependenciesInfo { includeInApk = false }
     // Package native libraries unchanged so builds match with or without the NDK.
@@ -10,7 +12,7 @@ android {
     defaultConfig {
         applicationId = "inc.fun.joyride"
         minSdk = 33
-        targetSdk = 37
+        targetSdk = joyrideSdk
         versionCode = 30
         versionName = "0.1.29"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }

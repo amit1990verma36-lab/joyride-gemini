@@ -24,11 +24,11 @@ jobs:
         with:
           packages: platform-tools
       - name: Install Android SDK
-        run: sdkmanager --channel=3 "platforms;android-37" "build-tools;37.0.0"
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Run runtime tests
         run: node --test tests/*.test.mjs
       - name: Build and test Android app
-        run: ./gradlew testDebugUnitTest lintRelease assembleDebug
+        run: ./gradlew -PjoyrideSdk=36 testDebugUnitTest lintRelease assembleDebug
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
