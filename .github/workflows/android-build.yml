@@ -24,7 +24,7 @@ jobs:
         with:
           packages: platform-tools
       - name: Install Android SDK
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0"
+        run: sdkmanager --channel=3 "platforms;android-37" "build-tools;37.0.0"
       - name: Run runtime tests
         run: node --test tests/*.test.mjs
       - name: Build and test Android app
