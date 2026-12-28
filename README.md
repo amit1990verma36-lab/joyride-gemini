@@ -33,6 +33,8 @@ Choose **••• → Mute microphone** in Joyride while connecting or during a
 
 To use Gemini instead of ChatGPT, choose **Use Gemini** on the sign-in screen or from **•••**. Create a Gemini API key in Google AI Studio and save it in Joyride. The key is encrypted with Android Keystore on the phone. Voice transcription uses Android's speech recognizer; each recognized request and a bounded set of visible accessibility labels are sent directly from the phone to Google's Gemini API. Password fields are excluded. This mode does not use an AWS/Mumbai relay. Google free-tier availability and quotas vary by account and region; a billing-enabled Google project may incur charges. Gemini mode does not require ChatGPT sign-in or screen sharing, but it does require Joyride Controls accessibility access.
 
+Gemini mode uses automatic model discovery. It asks Google for the flash models currently enabled for your API key and prefers the newest stable flash model. It falls back to the previous flash model names if model discovery is unavailable. API and quota errors include Google's response detail when Google provides one.
+
 ## Develop
 
 Use JDK 21, Android SDK 37, Build Tools 37.0.0 or 36.0.0, and Node 24+. Set `JAVA_HOME` and `ANDROID_HOME`.

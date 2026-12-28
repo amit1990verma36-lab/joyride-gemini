@@ -20,4 +20,10 @@ class GeminiClientTest {
             """{"candidates":[{"content":{"parts":[{"text":"{\"actions\":[{\"action\":\"back\"},{\"action\":\"home\"}]}"}]}}]}"""
         assertThrows(IllegalArgumentException::class.java) { client.parseActions(body) }
     }
+
+    @Test fun ignoresThoughtPartsAndAcceptsFinalAction() {
+        val body =
+            """{"candidates":[{"content":{"parts":[{"thought":true,"text":"I should go back"},{"text":"{\"actions\":[{\"action\":\"back\"}]}"}]}}]}"""
+        assertEquals(1, client.parseActions(body).size)
+    }
 }

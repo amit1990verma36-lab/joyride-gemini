@@ -145,7 +145,7 @@ class GeminiForeground : Service() {
             return
         }.orEmpty()
         val model = getSharedPreferences("setup", MODE_PRIVATE)
-            .getString("gemini_model", "gemini-2.5-flash").orEmpty()
+            .getString("gemini_model", "auto").orEmpty()
         if (key.isBlank()) {
             MainActivity.update("Gemini API key is missing")
             end()
