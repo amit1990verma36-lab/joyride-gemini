@@ -86,14 +86,13 @@ internal class GeminiClient(private val model: String, private val apiKey: Strin
     }
 
     private fun resolveModelCandidates(): List<String> {
-        if (model != "auto") return listOf(model)
-        val discovered = runCatching { listModels() }.getOrDefault(emptyList())
-        if (discovered.isNotEmpty()) return discovered
-        return listOf(
-            "gemini-2.5-flash",
-            "gemini-2.5-flash-lite",
-            "gemini-2.0-flash",
-        )
+    val preferred = listOf(
+        "gemini-3.8-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash",
+    )
+    if (model != "auto") return (listOf(model) + preferred).distinct()
+    return preferred
     }
 
     private fun listModels(): List<String> {
