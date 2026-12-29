@@ -19,9 +19,11 @@ internal object GeminiActionExecutor {
     suspend fun apply(action: JSONObject): Throwable? {
         val service = SkydiveWindows.instance
             ?: return IllegalStateException("Accessibility control is disabled")
-        if (!service.geminiSnapshotStillCurrent())
+        val type = action.optString("action")
+        if (type in listOf("click", "text", "scroll", "swipe") &&
+            !service.geminiSnapshotStillCurrent())
             return IllegalStateException("The screen changed; please repeat the command")
-        return when (action.optString("action")) {
+        return when (type) {
             "click" -> {
                 val target = node(action.optInt("node", -1))
                 if (target?.isEnabled == true && target.isClickable &&
@@ -52,7 +54,8 @@ internal object GeminiActionExecutor {
                 if (!target.isScrollable)
                     return IllegalArgumentException("The requested node is not scrollable")
                 val forward = action.optString("direction") != "up"
-                if (target?.performAction(if (forward) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD) == true) null
+                if (target.performAction(if (forward) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+                    else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)) null
                 else IllegalStateException("The screen could not be scrolled")
             }
             "back" -> if (service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)) null
