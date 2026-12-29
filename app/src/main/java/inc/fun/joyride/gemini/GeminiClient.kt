@@ -76,7 +76,7 @@ internal class GeminiClient(private val model: String, private val apiKey: Strin
             } catch (error: GeminiApiException) {
                 lastApiError = error
                 if (error.code == 429) break
-                if (error.code !in listOf(404, 400, 500, 503)) break
+                if (error.code !in listOf(404, 400, 429, 500, 503)) break
                 val message = error.message?.lowercase().orEmpty()
                 if (error.code == 400 && "model" !in message && "not found" !in message &&
                     "unsupported" !in message) break
